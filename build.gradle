@@ -5,11 +5,11 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
     }
 }
 
-apply plugin: 'net.minecraftforge.gradle.forge'
+apply plugin: 'net.minecraftforge.gradle'
 
 version = '1.0'
 group = 'ru.codelock'
@@ -17,15 +17,16 @@ archivesBaseName = 'CodeLock'
 
 sourceCompatibility = targetCompatibility = '1.8'
 
+minecraft {
+    mappings channel: 'snapshot', version: '20171003-1.12'
+}
+
 repositories {
-    maven { url = 'https://maven.minecraftforge.net' }
     mavenCentral()
 }
 
-minecraft {
-    version = '1.12.2-14.23.5.2860'
-    runDir = 'run'
-    mappings = 'stable_39'
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2860'
 }
 
 processResources {
@@ -36,7 +37,6 @@ processResources {
         include 'mcmod.info'
         expand 'version': project.version, 'mcversion': '1.12.2'
     }
-
     from(sourceSets.main.resources.srcDirs) {
         exclude 'mcmod.info'
     }
